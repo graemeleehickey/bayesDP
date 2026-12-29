@@ -1,8 +1,13 @@
-# bayesDP 1.3.9.9000
+# bayesDP 1.3.10
 
 ## Bug fixes
 
 * Fixed an error in `bdplogit()` when checking for separation with `detectseparation` 1.0. Earlier versions of `detectseparation` continue to use the existing settings. Thanks to Ioannis Kosmidis for reporting the problem and suggesting the fix.
+
+## Housekeeping
+
+* Required calls to the package's compiled routines to use their registered symbols, as recommended by R-devel.
+* Updated the README links to the package's CRAN page and the vignette on historical borrowing.
 
 # bayesDP 1.3.9
 
