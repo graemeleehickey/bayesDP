@@ -152,10 +152,11 @@ test_that("survival draws preserve interval log hazards and reported summaries",
   }
 })
 
-test_that("modelsummary extracts posterior intervals and draws tables directly", {
+test_that("modelsummary uses bayesDP's broom methods for posterior intervals and tables", {
   skip_if_not_installed("modelsummary")
   skip_if_not_installed("broom")
   withr::local_envvar(R_USER_CONFIG_DIR = tempdir())
+  withr::local_options(list(modelsummary_get = "broom"))
   withr::local_seed(3052)
   fits <- c(list(
     binomial = bdpbinomial(y_t = 8, N_t = 40, y0_t = 12, N0_t = 60,

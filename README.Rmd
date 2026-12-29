@@ -132,10 +132,13 @@ The conventional `std.error` column contains posterior SDs, and `conf.low` and `
 
 For logistic and two-arm survival fits, `exponentiate = TRUE` reports the exponential of the posterior mean log effect and exponentiated credible limits, with posterior SDs calculated on the ratio scale. For one-arm survival fits, `time` selects the survival time of interest and defaults to the fit's `surv_time`. See `?tidy` and `?glance` for definitions and examples. These functions summarise saved draws without refitting. `augment()` is not currently provided.
 
-With the optional modelsummary package installed, fits can also be passed directly to comparison tables:
+With `modelsummary` and `broom` installed, you can pass fits directly to `modelsummary()`. Choosing `broom` first uses the `tidy()` and `glance()` methods in bayesDP and avoids warnings when the default method looks for frequentist test statistics. The setting below applies only to this table.
 
 ```{r, eval = FALSE}
-modelsummary::modelsummary(fit_lm, statistic = "conf.int")
+withr::with_options(
+  list(modelsummary_get = "broom"),
+  modelsummary::modelsummary(fit_lm, statistic = "conf.int")
+)
 ```
 
 The table intervals are posterior credible intervals. Keep the default `vcov = NULL` and `coef_rename = FALSE`; use `coef_map` to change displayed coefficient names. Covariance overrides are not supported because uncertainty is calculated from posterior draws.
