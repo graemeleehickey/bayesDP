@@ -1,26 +1,26 @@
 ## Submission summary
 
-This updates bayesDP from 1.3.8 to 1.3.9. It corrects survival historical borrowing and summaries, regression fitting and residual summaries, and input validation. It also adds a choice of covariate centering and methods for extracting coefficients, credible intervals, posterior draws, and tabular summaries. The vignettes and help files explain the corrected calculations and their interpretation.
+bayesDP 1.3.10 fixes an incompatibility reported by Ioannis Kosmidis, the maintainer of detectseparation. Version 1.0 of detectseparation removes two arguments used by `bdplogit()` when checking for separation. The fix uses `classify = FALSE` with version 1.0 and retains the existing settings with earlier versions.
 
-Some corrections change numerical results, and affected analyses should be refitted as described in NEWS.md. The maintainer and licence are unchanged.
-
-## Test environments
-
-* Local macOS Tahoe 26.7.3 (arm64), R 4.5.3
-* Ubuntu 26.04.1 LTS, R 4.6.2, R-devel (2026-11-23 r90971), and R 4.5.3, via GitHub Actions
-* macOS Tahoe 26.7.2 (arm64), R 4.6.2, via GitHub Actions
-* Windows Server 2022 (x64), R 4.6.2, via GitHub Actions
+The package now requires registered symbols for calls to its compiled routines. This addresses the native routine registration notes for bayesDP 1.3.9 on the two Fedora R-devel checks. The corresponding check passed on Ubuntu R-devel.
 
 ## R CMD check results
 
-All five GitHub Actions checks completed with 0 errors, 0 warnings, and 0 notes, using `--as-cran --no-manual`.
+All five GitHub Actions checks using `--as-cran --no-manual` completed with 0 errors, 0 warnings, and 0 notes.
 
-The submission archive was built with R 4.6.2 and additionally checked locally using `--as-cran --run-donttest`, including PDF and HTML manual checks, CRAN incoming checks, and all suggested dependencies. This completed with 0 errors, 0 warnings, and 1 note:
+* Ubuntu 26.04.1 LTS, R 4.6.2, R-devel (2026-12-27 r91164), and R 4.5.3
+* Windows Server 2022 (x64), R 4.6.2
+* macOS Tahoe 26.7.3 (arm64), R 4.6.2
 
-> unable to verify current time
+I also checked the submission archive, built on Ubuntu with R 4.6.2, on macOS Tahoe 26.7.5 (arm64) with R 4.5.3.
 
-This note arose from R's external clock check. The timestamp check passed in all five GitHub Actions environments. All local package checks passed, including 2,639 test assertions with no failures, warnings, or skips. The documentation URL check also passed.
+* With detectseparation 0.5.0 from CRAN, `--as-cran --run-donttest` gave 0 errors, 0 warnings, and 1 note.
+* With the development version of detectseparation 1.0 (commit `cb5330db`), `--run-donttest --no-manual` gave 0 errors, 0 warnings, and 0 notes.
+
+The sole local note was “unable to verify current time”. The timestamp check passed in all five GitHub Actions environments. I also verified that no file in the submission archive had a timestamp later than the time reported by the CRAN server.
+
+All 2,645 test assertions passed in each environment, with no warnings or skips. The examples, vignettes, PDF and HTML manuals, and documentation URL checks passed.
 
 ## Reverse dependencies
 
-The CRAN package database was checked on 24 November 2026. No packages list bayesDP in Depends, Imports, LinkingTo, Suggests, or Enhances, so no reverse-dependency package checks were required.
+On 29 December 2026, no CRAN packages listed bayesDP in Depends, Imports, LinkingTo, Suggests, or Enhances.
