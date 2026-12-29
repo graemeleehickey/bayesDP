@@ -181,12 +181,21 @@ and
 for definitions and examples. These functions summarise saved draws
 without refitting. `augment()` is not currently provided.
 
-With the optional modelsummary package installed, fits can also be
-passed directly to comparison tables:
+With `modelsummary` and `broom` installed, you can pass fits directly to
+`modelsummary()`. Choosing `broom` first uses the
+[`tidy()`](https://graemeleehickey.github.io/bayesDP/reference/tidy.md)
+and
+[`glance()`](https://graemeleehickey.github.io/bayesDP/reference/glance.md)
+methods in bayesDP and avoids warnings when the default method looks for
+frequentist test statistics. The setting below applies only to this
+table.
 
 ``` r
 
-modelsummary::modelsummary(fit_lm, statistic = "conf.int")
+withr::with_options(
+  list(modelsummary_get = "broom"),
+  modelsummary::modelsummary(fit_lm, statistic = "conf.int")
+)
 ```
 
 The table intervals are posterior credible intervals. Keep the default

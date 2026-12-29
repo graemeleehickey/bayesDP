@@ -17,6 +17,8 @@
   registered symbols, as recommended by R-devel.
 - Updated the README links to the package’s CRAN page and the vignette
   on historical borrowing.
+- The `modelsummary` example and tests now use `broom` first to obtain
+  posterior summaries directly from bayesDP.
 
 ## bayesDP 1.3.9
 
