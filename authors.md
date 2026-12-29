@@ -21,13 +21,13 @@ Source:
 
 Balcome S, Musgrove D, Haddad T, Hickey G (2026). *bayesDP:
 Implementation of the Bayesian Discount Prior Approach for Clinical
-Trials*. R package version 1.3.9.9000,
+Trials*. R package version 1.3.10,
 <https://github.com/graemeleehickey/bayesDP>.
 
     @Manual{,
       title = {bayesDP: Implementation of the Bayesian Discount Prior Approach for Clinical Trials},
       author = {Shawn Balcome and Donnie Musgrove and Tarek Haddad and Graeme L. Hickey},
       year = {2026},
-      note = {R package version 1.3.9.9000},
+      note = {R package version 1.3.10},
       url = {https://github.com/graemeleehickey/bayesDP},
     }

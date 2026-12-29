@@ -7,9 +7,10 @@ logistic-regression settings, and provides plotting and summary methods
 for inspecting posterior estimates and discount weights.
 
 The method adaptively discounts historical information according to the
-agreement between current and historical data. See [Haddad et
-al. (2017)](https://www.tandfonline.com/doi/full/10.1080/10543406.2017.1300907)
-for methodological details.
+agreement between current and historical data. See the [borrowing
+vignette](https://graemeleehickey.github.io/bayesDP/articles/borrowing.html)
+and Haddad et al. (2017, <doi:10.1080/10543406.2017.1300907>) for
+methodological details.
 
 ## Links
 
