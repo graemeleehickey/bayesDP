@@ -1,3 +1,9 @@
+# bayesDP 1.3.9.9000
+
+## Bug fixes
+
+* Fixed an error in `bdplogit()` when checking for separation with `detectseparation` 1.0. Earlier versions of `detectseparation` continue to use the existing settings. Thanks to Ioannis Kosmidis for reporting the problem and suggesting the fix.
+
 # bayesDP 1.3.9
 
 ## Bug fixes

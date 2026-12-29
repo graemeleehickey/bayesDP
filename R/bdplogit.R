@@ -781,10 +781,17 @@ bdp_check_logit_model <- function(formula, data, context, separation_reason) {
     stop(context, ": model matrix is rank deficient; check treatment groups and redundant covariates.", call. = FALSE)
   }
 
+  # We only need the overall separation test. Version 1.0 removed the
+  # implementation and purpose arguments. Thanks to Ioannis Kosmidis
+  # for suggesting the equivalent settings below.
+  control <- if (utils::packageVersion("detectseparation") >= "1.0") {
+    list(classify = FALSE)
+  } else {
+    list(implementation = "lpSolveAPI", purpose = "test")
+  }
   check <- detectseparation::detect_separation(x = X, y = as.numeric(y),
     family = stats::binomial(), intercept = attr(attr(mf, "terms"), "intercept") == 1,
-    control = detectseparation::detect_separation_control(
-      implementation = "lpSolveAPI", purpose = "test"))
+    control = control)
   if (!is.logical(check$outcome) || length(check$outcome) != 1L || is.na(check$outcome)) {
     stop(context, ": separation could not be determined.", call. = FALSE)
   }

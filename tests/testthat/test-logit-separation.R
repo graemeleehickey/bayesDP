@@ -116,7 +116,7 @@ test_that("current-data checks apply with estimated and prescribed weights and p
     logit_supplied_arm_priors)), "current-data logistic model: model matrix is rank deficient")
 })
 
-test_that("logistic model checks accept overlap across covariate units without drawing samples", {
+test_that("logistic checks distinguish overlap from quasi-separation across covariate units", {
   withr::local_seed(1701)
   rng <- .Random.seed
   for (scale in c(1e-9, 1, 1e9)) {
@@ -124,6 +124,15 @@ test_that("logistic model checks accept overlap across covariate units without d
     d$x <- d$x * scale
     expect_null(bdp_check_logit_model(Y ~ treatment + x, d,
       context = "Current model", separation_reason = "Unsupported separation."))
+    d$control <- 1 - d$treatment
+    expect_null(bdp_check_logit_model(Y ~ 0 + treatment + control + x, d,
+      context = "Current model", separation_reason = "Unsupported separation."))
+    # Both outcomes occur at zero in each arm. Elsewhere x predicts Y exactly.
+    d$Y[d$x < 0] <- 0
+    d$Y[d$x > 0] <- 1
+    expect_error(bdp_check_logit_model(Y ~ 0 + treatment + control + x, d,
+      context = "Current model", separation_reason = "Unsupported separation."),
+      "Current model: complete or quasi-complete separation detected")
     expect_identical(.Random.seed, rng)
   }
 })
